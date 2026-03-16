@@ -1,20 +1,35 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
+
 <head>
 <meta charset="UTF-8">
-<title>工程管理系統 - 登入</title>
-<link rel="stylesheet" href="css/style.css">
+<title>工程管理系統</title>
+
+<link rel="stylesheet" href="./css/style.css">
+
 <script type="module" src="js/auth.js"></script>
+
 </head>
 
 <body class="login-body">
 
 <div class="login-card">
-    <h1>工程管理系統</h1>
-    <p>請使用 Google 帳號登入</p>
-    <button id="googleLoginBtn" class="primary-btn">
-        使用 Google 登入
-    </button>
+
+<h1 class="title">工程管理系統</h1>
+
+<h3 class="subtitle">帳號 登入</h3>
+
+<form id="loginForm">
+
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<button id="emailLoginBtn" class="primary-btn">
+ 登入
+</button>
+
+</form>
+
 </div>
 
 </body>

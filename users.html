@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<link rel="stylesheet" href="./css/style.css">
+
+<script type="module" src="js/userManager.js"></script>
+<script type="module" src="js/project.js"></script>
+<script type="module" src="js/logout.js"></script>
+
+</head>
+
+<body>
+<header class="topbar">
+
+<h2>工程管理系統</h2>
+
+<div class="menu">
+
+<button onclick="location.href='index.html'">工程</button>
+<button onclick="location.href='dailylog.html'">施工日誌</button>
+<button onclick="location.href='users.html'">帳號</button>
+
+<button id="logoutBtn" class="danger-btn">
+登出
+</button>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h3>新增帳號</h3>
+
+<input id="u_email" placeholder="email">
+
+<input id="u_password" placeholder="password">
+
+<select id="u_role">
+
+<option>主管</option>
+<option>工程師</option>
+<option>員工</option>
+
+</select>
+
+<button id="createUserBtn" class="primary-btn">
+新增帳號
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>帳號列表</h3>
+
+<div id="userList"></div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

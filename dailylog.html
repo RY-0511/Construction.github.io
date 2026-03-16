@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<link rel="stylesheet" href="./css/style.css">
+
+<script type="module" src="js/dailylog.js"></script>
+<script type="module" src="js/logout.js"></script>
+<select id="projectSelect"></select>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<h2>工程管理系統</h2>
+
+<div class="menu">
+
+<button onclick="location.href='index.html'">工程</button>
+<button onclick="location.href='dailylog.html'">施工日誌</button>
+<button onclick="location.href='users.html'">帳號</button>
+
+<button id="logoutBtn" class="danger-btn">
+登出
+</button>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h3>新增施工日誌</h3>
+
+<input id="date" type="date">
+
+<input id="weather" placeholder="天氣">
+
+<textarea id="work" placeholder="施工內容"></textarea>
+
+<textarea id="notes" placeholder="備註"></textarea>
+
+
+
+<button id="saveLogBtn" class="primary-btn">儲存</button>
+
+<input type="file" id="photo">
+
+</div>
+
+</div>
+
+</body>
+
+</html>

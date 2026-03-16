@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>管理者後台</title>
+
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/adminGuard.js"></script>
+
+</head>
+
+<body>
+
+<h1>管理者控制台</h1>
+
+<p>歡迎管理者登入</p>
+
+<a href="createUser.html">
+建立使用者帳號
+</a>
+
+<br><br>
+
+<button id="logoutBtn">登出</button>
+
+<script type="module">
+
+import { logout } from "./js/auth.js";
+
+document
+.getElementById("logoutBtn")
+.addEventListener("click", logout);
+
+</script>
+
+</body>
+</html>

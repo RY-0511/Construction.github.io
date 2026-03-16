@@ -1,42 +1,59 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-<meta charset="UTF-8">
-<title>工程管理系統</title>
-<link rel="stylesheet" href="css/style.css">
+<html>
 
-<script type="module" src="js/firebase.js"></script>
+<head>
+
+<meta charset="UTF-8">
+
+<title>工程管理</title>
+
+<link rel="stylesheet" href="./css/style.css">
+
 <script type="module" src="js/authGuard.js"></script>
-<script type="module" src="js/project.js"></script>
+<script type="module" src="js/logout.js"></script>
+
 </head>
 
 <body>
 
 <header class="topbar">
-    <h2>工程管理系統</h2>
-    <div id="userInfo"></div>
-    <button type="button" id="logoutBtn" class="danger-btn">登出</button>
+
+<h2>工程管理系統</h2>
+
+<div class="menu">
+
+<button onclick="location.href='index.html'">工程</button>
+<button onclick="location.href='dailylog.html'">施工日誌</button>
+<button onclick="location.href='users.html'">帳號</button>
+
+<button id="logoutBtn" class="danger-btn">
+登出
+</button>
+
+</div>
+
 </header>
 
 <div class="container">
 
-<button type="button" id="showCreateBtn" class="primary-btn">
-新增工程
-</button>
+<div class="card">
+
+<h3>工程列表</h3>
 
 <div id="projectList"></div>
 
-<div id="createProjectForm" class="card" style="display:none;">
-    <h3>新增工程</h3>
-    <input id="p_name" placeholder="工程名稱">
-    <input type="date" id="p_start">
-    <input type="number" id="p_days" placeholder="契約工期(天)">
-    <button type="button" id="createBtn" class="primary-btn">
-        建立
-    </button>
+<div class="card">
+
+<h3>工程統計</h3>
+
+<div id="dashboard"></div>
+
+</div>
+
 </div>
 
 </div>
 
 </body>
+
 </html>

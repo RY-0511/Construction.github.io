@@ -1,32 +1,28 @@
 import { auth } from "./firebase.js";
+
 import {
-  GoogleAuthProvider,
-  signInWithPopup,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-const provider = new GoogleAuthProvider();
+const form = document.getElementById("loginForm");
 
-const loginBtn = document.getElementById("googleLoginBtn");
+form.addEventListener("submit", async (e)=>{
 
-if (loginBtn) {
-    loginBtn.addEventListener("click", async () => {
-        try {
-            await signInWithPopup(auth, provider);
-        } catch (error) {
-            alert(error.message);
-        }
-    });
+e.preventDefault();
+
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+
+try{
+
+await signInWithEmailAndPassword(auth,email,password);
+
+window.location.href="index.html";
+
+}catch(e){
+
+alert(e.message);
+
 }
 
-onAuthStateChanged(auth, (user) => {
-    if (user) {
-        window.location.href = "index.html";
-    }
 });
-
-export async function logout(){
-    await signOut(auth);
-    window.location.href = "login.html";
-}

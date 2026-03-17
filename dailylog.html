@@ -4,12 +4,15 @@
 <head>
 
 <meta charset="UTF-8">
+<title>施工日誌</title>
 
 <link rel="stylesheet" href="./css/style.css">
 
-<script type="module" src="js/dailylog.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script type="module" src="js/authGuard.js"></script>
 <script type="module" src="js/logout.js"></script>
-<select id="projectSelect"></select>
+<script type="module" src="js/dailylog.js"></script>
 
 </head>
 
@@ -23,11 +26,10 @@
 
 <button onclick="location.href='index.html'">工程</button>
 <button onclick="location.href='dailylog.html'">施工日誌</button>
+<button onclick="location.href='projectCreate.html'">新增工程</button>
 <button onclick="location.href='users.html'">帳號</button>
 
-<button id="logoutBtn" class="danger-btn">
-登出
-</button>
+<button id="logoutBtn" class="danger-btn">登出</button>
 
 </div>
 
@@ -37,26 +39,41 @@
 
 <div class="card">
 
-<h3>新增施工日誌</h3>
+<h3>施工日誌</h3>
+
+<label>選擇工程</label>
+<select id="projectSelect"></select>
+
+<div id="projectInfo"></div>
 
 <input id="date" type="date">
-
 <input id="weather" placeholder="天氣">
 
 <textarea id="work" placeholder="施工內容"></textarea>
-
 <textarea id="notes" placeholder="備註"></textarea>
 
+<h4>材料使用</h4>
+<div id="materialList"></div>
 
+<button id="saveLogBtn" class="primary-btn">
+儲存日誌
+</button>
 
-<button id="saveLogBtn" class="primary-btn">儲存</button>
+<button id="exportPDFBtn" class="primary-btn">
+輸出PDF
+</button>
 
-<input type="file" id="photo">
+</div>
+
+<div class="card">
+
+<h3>施工紀錄</h3>
+
+<div id="logList"></div>
 
 </div>
 
 </div>
 
 </body>
-
 </html>

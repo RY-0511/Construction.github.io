@@ -7,21 +7,25 @@
 
 <link rel="stylesheet" href="./css/style.css">
 
+<script type="module" src="js/authGuard.js"></script>
+<script type="module" src="js/logout.js"></script>
 <script type="module" src="js/profile.js"></script>
 
 </head>
 
 <body>
-
 <header class="topbar">
 
-<h2>帳號設定</h2>
+<h2>工程管理系統</h2>
 
 <div class="menu">
 
 <button onclick="location.href='index.html'">工程</button>
-<button onclick="location.href='profile.html'">帳號</button>
+<button onclick="location.href='dailylog.html'">施工日誌</button>
+<button onclick="location.href='projectCreate.html'">新增工程</button>
+<button onclick="location.href='users.html'">帳號</button>
 
+<button id="logoutBtn" class="danger-btn">登出</button>
 </div>
 
 </header>

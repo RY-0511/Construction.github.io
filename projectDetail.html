@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>工程詳細</title>
+
+<link rel="stylesheet" href="./css/style.css">
+
+<script type="module" src="js/projectDetail.js"></script>
+<script type="module" src="js/logout.js"></script>
+<script type="module" src="js/authGuard.js"></script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<h2>工程管理系統</h2>
+
+<div class="menu">
+
+<button onclick="location.href='index.html'">工程</button>
+<button onclick="location.href='dailylog.html'">施工日誌</button>
+<button onclick="location.href='projectCreate.html'">新增工程</button>
+<button onclick="location.href='users.html'">帳號</button>
+
+<button id="logoutBtn" class="danger-btn">登出</button>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h3>工程資料</h3>
+
+<div id="projectInfo"></div>
+<button id="editProjectBtn" class="primary-btn">編輯工程</button>
+</div>
+
+
+<div class="card">
+
+<h3>施工日誌</h3>
+
+<div id="logList"></div>
+
+</div>
+
+</div>
+
+</body>
+</html>

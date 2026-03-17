@@ -9,6 +9,7 @@
 
 <link rel="stylesheet" href="./css/style.css">
 
+<script type="module" src="js/projectDetail.js"></script>
 <script type="module" src="js/authGuard.js"></script>
 <script type="module" src="js/logout.js"></script>
 
@@ -24,11 +25,10 @@
 
 <button onclick="location.href='index.html'">工程</button>
 <button onclick="location.href='dailylog.html'">施工日誌</button>
+<button onclick="location.href='projectCreate.html'">新增工程</button>
 <button onclick="location.href='users.html'">帳號</button>
 
-<button id="logoutBtn" class="danger-btn">
-登出
-</button>
+<button id="logoutBtn" class="danger-btn">登出</button>
 
 </div>
 
@@ -41,6 +41,8 @@
 <h3>工程列表</h3>
 
 <div id="projectList"></div>
+<button id="editProjectBtn" class="primary-btn">編輯工程</button>
+</div>
 
 <div class="card">
 

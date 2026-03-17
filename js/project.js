@@ -13,6 +13,8 @@ const list = document.getElementById("projectList");
 
 async function loadProjects(){
 
+list.innerHTML = ""; // ⭐ 必加
+
 const snapshot = await getDocs(collection(db,"projects"));
 
 snapshot.forEach(docu=>{
@@ -35,18 +37,16 @@ card.innerHTML = `
 <p>剩餘工期 ${result.remainingDays} 天</p>
 
 <div class="progress-bar">
-
 <div class="progress-fill"
 style="width:${result.progress}%"></div>
-
 </div>
 
 <p>${Math.floor(result.progress)} %</p>
 
 `;
 
-card.onclick=()=>{
-location.href=`dailylog.html?project=${docu.id}`;
+card.onclick = ()=>{
+location.href=`projectDetail.html?id=${docu.id}`;
 };
 
 list.appendChild(card);

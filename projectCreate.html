@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+
+<meta charset="UTF-8">
+<title>新增工程</title>
+
+<link rel="stylesheet" href="./css/style.css">
+
+<script type="module" src="js/authGuard.js"></script>
+<script type="module" src="js/logout.js"></script>
+<script type="module" src="js/projectCreate.js"></script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<h2>工程管理系統</h2>
+
+<div class="menu">
+
+<button onclick="location.href='index.html'">工程</button>
+<button onclick="location.href='dailylog.html'">施工日誌</button>
+<button onclick="location.href='projectCreate.html'">新增工程</button>
+<button onclick="location.href='users.html'">帳號</button>
+
+<button id="logoutBtn" class="danger-btn">登出</button>
+
+</div>
+
+</header>
+
+
+<div class="container">
+
+<div class="card">
+
+<h3>新增工程</h3>
+
+<label>工程名稱</label>
+<input id="name">
+
+<label>開工日期</label>
+<input id="startDate" type="date">
+
+<label>竣工日期</label>
+<input id="endDate" type="date">
+
+<label>契約工期 (天)</label>
+<input id="contractDays" type="number">
+
+<label>工程項目</label>
+<textarea id="items"></textarea>
+
+<button id="createProjectBtn" class="primary-btn">
+新增工程
+</button>
+
+</div>
+
+</div>
+
+</body>
+</html>

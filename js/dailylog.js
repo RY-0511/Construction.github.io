@@ -1,179 +1,210 @@
 import { db } from "./firebase.js";
 
 import {
-doc,
-setDoc,
+collection,
 getDocs,
-collection
+doc,
+getDoc,
+setDoc,
+query,
+orderBy
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-import {
-calculateProjectProgress
-} from "./projectUtils.js";
+import { generateDailyReport } from "./pdfTemplate.js";
 
 
-const params = new URLSearchParams(window.location.search);
-const projectId = params.get("project");
+const projectSelect = document.getElementById("projectSelect");
+const projectInfo = document.getElementById("projectInfo");
+const materialList = document.getElementById("materialList");
+const logList = document.getElementById("logList");
 
 const saveBtn = document.getElementById("saveLogBtn");
+const pdfBtn = document.getElementById("exportPDFBtn");
+
+let currentProject = null;
 
 
+/* ========= 載入工程 ========= */
 
+async function loadProjects(){
+
+const snapshot = await getDocs(collection(db,"projects"));
+
+projectSelect.innerHTML="<option value=''>選擇工程</option>";
+
+snapshot.forEach(docu=>{
+const data = docu.data();
+
+const option = document.createElement("option");
+option.value = docu.id;
+option.textContent = data.name;
+
+projectSelect.appendChild(option);
+});
+
+}
+
+if(projectSelect) loadProjects();
+
+
+/* ========= 選擇工程 ========= */
+
+if(projectSelect){
+projectSelect.onchange = async ()=>{
+
+currentProject = projectSelect.value;
+
+if(!currentProject) return;
+
+await loadProjectInfo(currentProject);
+await loadMaterials(currentProject);
+await loadLogs(currentProject);
+
+};
+}
+
+
+/* ========= 工程資料 ========= */
+
+async function loadProjectInfo(id){
+
+const snap = await getDoc(doc(db,"projects",id));
+const data = snap.data();
+
+const start = new Date(data.startDate);
+const end = new Date(data.endDate);
+const today = new Date();
+
+const total = Math.floor((end-start)/(1000*60*60*24));
+const used = (today-start)/(1000*60*60*24);
+
+const progress = Math.min((used/total)*100,100);
+const remain = Math.floor(total-used);
+
+projectInfo.innerHTML=`
+<p>開工日：${data.startDate}</p>
+<p>竣工日：${data.endDate}</p>
+<p>工期：${data.contractDays} 天</p>
+<p>工程項目：${data.items}</p>
+<p><b>完成度：${Math.floor(progress)}%</b></p>
+<p>剩餘天數：${remain}</p>
+`;
+}
+
+
+/* ========= 材料 ========= */
+
+async function loadMaterials(id){
+
+const snapshot = await getDocs(
+collection(db,"projects",id,"materials")
+);
+
+materialList.innerHTML="";
+
+snapshot.forEach(docu=>{
+const data = docu.data();
+
+materialList.innerHTML += `
+<label>
+<input type="checkbox" value="${data.name}">
+${data.name}
+</label>
+`;
+});
+}
+
+
+/* ========= 儲存日誌 ========= */
+
+if(saveBtn){
 saveBtn.onclick = async ()=>{
+
+if(!currentProject){
+alert("請先選擇工程");
+return;
+}
 
 const date = document.getElementById("date").value;
 
-const weather = document.getElementById("weather").value;
-const work = document.getElementById("work").value;
-const notes = document.getElementById("notes").value;
+const data = {
+date,
+weather: document.getElementById("weather").value,
+work: document.getElementById("work").value,
+notes: document.getElementById("notes").value,
+materials: []
+};
 
-const labor = [
-{
-name:"工人",
-days:1,
-price:1500
-}
-];
-
-const materials = [
-{
-name:"水泥",
-qty:10,
-price:120
-}
-];
+document
+.querySelectorAll("#materialList input:checked")
+.forEach(el=>{
+data.materials.push(el.value);
+});
 
 await setDoc(
-doc(db,"projects",projectId,"logs",date),
-{
-date,
-weather,
-work,
-notes,
-labor,
-materials
-}
+doc(db,"projects",currentProject,"logs",date),
+data
 );
 
 alert("施工日誌已儲存");
 
-loadLogs();
+loadLogs(currentProject);
 
 };
+}
 
 
+/* ========= 載入日誌 ========= */
 
-async function loadLogs(){
+async function loadLogs(id){
 
-const list = document.getElementById("logList");
+logList.innerHTML="";
 
-list.innerHTML="";
-
-const snapshot = await getDocs(
-collection(db,"projects",projectId,"logs")
+const q = query(
+collection(db,"projects",id,"logs"),
+orderBy("date","desc")
 );
 
-snapshot.forEach(docu=>{
+const snapshot = await getDocs(q);
 
-const data = docu.data();
+snapshot.forEach(docu=>{
+const d = docu.data();
 
 const div = document.createElement("div");
-
 div.className="card";
 
 div.innerHTML=`
-
-<b>${data.date}</b>
-
-<p>天氣：${data.weather}</p>
-
-<p>${data.work}</p>
-
+<b>${d.date}</b>
+<p>天氣：${d.weather}</p>
+<p>${d.work}</p>
 `;
 
-list.appendChild(div);
+logList.appendChild(div);
 
 });
-
 }
 
-loadLogs();
 
-async function loadProjectSelect(){
+/* ========= PDF ========= */
 
-const snapshot = await getDocs(collection(db,"projects"));
+if(pdfBtn){
+pdfBtn.onclick = ()=>{
 
-const select = document.getElementById("projectSelect");
+const data = {
 
-snapshot.forEach(docu=>{
+project: projectSelect.options[projectSelect.selectedIndex]?.text || "",
+date: document.getElementById("date").value,
+weather: document.getElementById("weather").value,
+contractItem: document.getElementById("contractItem")?.value || "",
+workContent: document.getElementById("work").value,
+labor: "",
+machine: "",
+materials: "",
+notes: document.getElementById("notes").value
 
-const data = docu.data();
+};
 
-const option = document.createElement("option");
+generateDailyReport(data);
 
-option.value = docu.id;
-option.textContent = data.name;
-
-select.appendChild(option);
-
-});
-
-}
-
-loadProjectSelect();
-
-async function loadMaterials(projectId){
-
-const snapshot = await getDocs(
-collection(db,"projects",projectId,"materials")
-);
-
-const div = document.getElementById("materialCheckbox");
-
-snapshot.forEach(docu=>{
-
-const data = docu.data();
-
-div.innerHTML += `
-
-<label>
-
-<input type="checkbox" value="${docu.id}">
-
-${data.name}
-
-</label>
-
-`;
-
-});
-
-}
-
-async function loadMaterials(projectId){
-
-const snapshot = await getDocs(
-collection(db,"projects",projectId,"materials")
-);
-
-const div = document.getElementById("materialCheckbox");
-
-snapshot.forEach(docu=>{
-
-const data = docu.data();
-
-div.innerHTML += `
-
-<label>
-
-<input type="checkbox" value="${docu.id}">
-
-${data.name}
-
-</label>
-
-`;
-
-});
-
+};
 }

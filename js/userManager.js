@@ -9,8 +9,9 @@ doc,
 setDoc
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+document.addEventListener("DOMContentLoaded", ()=>{
 const btn = document.getElementById("createUserBtn");
-
+if(!btn) return;
 /* ========= 權限控制 ========= */
 
 const role = localStorage.getItem("role");
@@ -38,4 +39,7 @@ role:role
 
 alert("帳號建立成功");
 
+
 };
+
+});
